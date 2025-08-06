@@ -1,0 +1,81 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Accès non autorisé détecté</title>
+  <style>
+    body {
+      background-color: #000;
+      color: #0f0;
+      font-family: monospace;
+      text-align: center;
+      padding: 50px;
+    }
+    .info {
+      color: #0f0;
+      margin-top: 30px;
+      font-size: 18px;
+    }
+    .footer {
+      color: orange;
+      margin-top: 60px;
+      font-size: 16px;
+    }
+    .warning {
+      color: red;
+      font-size: 20px;
+      margin-top: 40px;
+      text-transform: uppercase;
+    }
+    .deadline {
+      color: red;
+      margin-top: 20px;
+      font-size: 18px;
+    }
+  </style>
+</head>
+<body>
+  <h1>Accès à votre appareil déclenché</h1>
+  <p>Ce QR code contenait un système de traçage discret.</p>
+  <p>Votre appareil est désormais identifié.</p>
+
+  <div class="warning">⚠️Veuillez déposer 200€ en BTC à l'adresse suivante : 1GtLiYgANbn9EQKe3WbJatfNygYFpgErbm ⚠️</div>
+  <div class="warning">⚠️ Cela afin que je ne divulge pas tout le contenu que j'ai sur vous et que je n'aille pas porter plaite pour scam avec votre méthode apple ⚠️</div>
+ 
+  <div class="info" id="ip"></div>
+  <div class="info" id="location"></div>
+  <div class="info" id="browser"></div>
+
+  <div class="info" id="opened"></div>
+  <div class="deadline">Vous disposez de 7 heures à partir de cette ouverture.</div>
+
+  <div class="footer">
+  
+    L’ensemble des données nécessaires ont été enregistrées.<br>
+    Aucune action de votre part n’effacera ce signalement.
+  </div>
+
+  <script>
+    async function fetchInfo() {
+      const res = await fetch('https://ipinfo.io/json?token=c44f1f24b84514');
+      const data = await res.json();
+
+      document.getElementById('ip').textContent = "Adresse IP : " + data.ip;
+      document.getElementById('location').textContent = "Pays : " + data.country;
+      document.getElementById('browser').textContent = "Navigateur détecté.";
+    }
+
+    function displayOpenTime() {
+      const now = new Date();
+      const formatted = now.toLocaleString();
+      document.getElementById('opened').textContent = "Heure d'ouverture : " + formatted;
+    }
+
+    window.onload = function () {
+      fetchInfo();
+      displayOpenTime();
+    };
+  </script>
+</body>
+</html>
